@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael | Projects</title>
+    <meta name="description" content="Projects by Michael in engineering, science and music.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <header class="site-header">
+        <a class="brand" href="#top">mpey247</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#earlier">Earlier work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero" id="about">
+            <div class="hero-text panel">
+                <p class="eyebrow">Engineering Science</p>
+                <h1>Hi there,</h1>
+                <p class="lead">I like engineering, science, music and board games. Board games and music are the reason I chose to study Engineering Science. A board game is a small model of a system, and a pipe tune has a structure that can be measured and compared. Finding and exploring models like these helps me understand data more clearly and make better decisions.</p>
+                <p class="lead">Most of my spare time goes into small software projects that bring these interests together. This page collects the ones I have shared on GitHub.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#projects">See projects</a>
+                    <a class="button" href="https://github.com/mp16039" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+            <div class="interests">
+                <button class="interest" data-filter="engineering">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+                    <span>Engineering</span>
+                </button>
+                <button class="interest" data-filter="science">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+                    <span>Science</span>
+                </button>
+                <button class="interest" data-filter="music">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <span>Music</span>
+                </button>
+                <button class="interest" data-filter="games">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></svg>
+                    <span>Board games</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-head panel">
+                <h2>Projects</h2>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="engineering">Engineering</button>
+                    <button class="chip" data-filter="science">Science</button>
+                    <button class="chip" data-filter="music">Music</button>
+                    <button class="chip" data-filter="games">Games</button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <article class="project" data-tags="science music">
+                    <div class="gallery">
+                        <img class="main" src="images/toneranker-chart.jpg" alt="Bar chart of each Grade 2 band's predicted chance of winning in 2027">
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Science</span><span>Music</span></div>
+                        <h3>ToneRanker</h3>
+                        <p>ToneRanker predicts the finishing order of every grade at the 2027 New Zealand Pipe Band Championships from 74 judged events across 10 contests. Each band gets a chance of winning and a likely range of places, and the audio model ranked 47 Grade 1 World Championship performances with correlations of 0.71 to 0.81 against the judges.</p>
+                        <ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/ToneRanker" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="music engineering">
+                    <div class="gallery">
+                        <img class="main" src="images/bagpipe-score.jpg" alt="Bagpipe Player showing a tune with the current note in red">
+                        <div class="thumbs">
+                            <img src="images/bagpipe-score.jpg" alt="Score view" class="selected">
+                            <img src="images/bagpipe-edit.jpg" alt="Editing a tune">
+                            <img src="images/bagpipe-page.jpg" alt="A .bww file opened in the browser">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Music</span><span>Engineering</span></div>
+                        <h3>Bagpipe Player</h3>
+                        <p>Bagpipe Player is a browser extension and JavaScript library that shows Bagpipe Music Writer files as sheet music and plays them back. Pipers can open a .bww or .bmw tune straight in the browser and hear it on six types of pipes, with each note highlighted as it plays.</p>
+                        <ul class="stack"><li>JavaScript</li><li>Browser extension</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/Bagpipe-Player-Extension" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="engineering games">
+                    <div class="gallery">
+                        <img class="main" src="images/powergrid-gameplay.jpg" alt="Power Grid Master map with power plants and transmission lines">
+                        <div class="thumbs">
+                            <img src="images/powergrid-gameplay.jpg" alt="Gameplay" class="selected">
+                            <img src="images/powergrid-home.jpg" alt="Home screen">
+                            <img src="images/powergrid-storm.jpg" alt="Building during a storm">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Engineering</span><span>Games</span></div>
+                        <h3>Power Grid Master</h3>
+                        <p>Power Grid Master is a real-time strategy game about running a regional electricity grid. The player builds power plants and transmission lines to keep towns supplied through rising demand and severe weather. The whole game is one HTML file with no dependencies, and every building and vehicle is drawn on an HTML5 canvas.</p>
+                        <ul class="stack"><li>JavaScript</li><li>HTML5 Canvas</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/power_grid_master" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="games">
+                    <div class="gallery">
+                        <img class="main" src="images/delve-gameplay.jpg" alt="Delve and Deck dungeon floor with cards in hand">
+                        <div class="thumbs">
+                            <img src="images/delve-gameplay.jpg" alt="Gameplay" class="selected">
+                            <img src="images/delve-setup.jpg" alt="Setup screen">
+                            <img src="images/delve-combat.jpg" alt="Combat">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Board games</span></div>
+                        <h3>Delve &amp; Deck</h3>
+                        <p>Delve &amp; Deck is a dungeon deckbuilder where players build a deck, explore a 5×5 dungeon one room at a time and defeat a boss on each of three floors. It plays like a tabletop deckbuilder, and up to four people can take turns on one screen. The whole game runs from a single HTML file.</p>
+                        <ul class="stack"><li>JavaScript</li><li>Tailwind CSS</li><li>Tone.js</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/delve_deck_dungeon_deckbuilder" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="earlier">
+            <div class="section-head panel">
+                <h2>Earlier work</h2>
+                <p class="muted">Computer Science projects from high school</p>
+            </div>
+            <div class="grid small">
+                <article class="project" data-tags="engineering">
+                    <div class="gallery">
+                        <img class="main" src="images/feeder-week.jpg" alt="Chicken feeder app showing the week view">
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>2022</span><span>Engineering</span></div>
+                        <h3>Chicken Feeder</h3>
+                        <p>For my Year 13 project I made a web app that sets when a chicken feeder dispenses food and water. Feeding times are set for each day of the week and kept in a SQLite database on a Flask server, so the feeder can run on a schedule.</p>
+                        <ul class="stack"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/13CSC-project-2022" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="engineering">
+                    <div class="gallery">
+                        <img class="main" src="images/todo-home.jpg" alt="ToDo Turtle sign up page">
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>2021</span></div>
+                        <h3>ToDo Turtle</h3>
+                        <p>For my Year 12 project I made a to-do list website where each person has their own account. It has sign up, sign in and account recovery by email, with a Python server and a SQLite database behind it.</p>
+                        <ul class="stack"><li>Python</li><li>Bottle</li><li>SQLite</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/12CSC_ToDo" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="panel">
+            <h2>Contact</h2>
+            <p>The best place to see what I am working on is my GitHub profile.</p>
+            <a class="button primary" href="https://github.com/mp16039" target="_blank" rel="noopener">github.com/mp16039</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 </p>
+    </footer>
+
+    <div class="lightbox" hidden>
+        <button class="close" aria-label="Close">&times;</button>
+        <img alt="">
+    </div>
+
+    <script src="bg.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
