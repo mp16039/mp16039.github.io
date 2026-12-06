@@ -35,7 +35,6 @@ a { color: var(--accent); }
     align-items: center;
     padding: 0.9rem clamp(1rem, 4vw, 3rem);
     background: rgba(247, 246, 242, 0.9);
-    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
 }
 .brand {
@@ -238,9 +237,24 @@ h2 {
 
 .grid.small .gallery .main { aspect-ratio: 16 / 9; }
 
-/* Contact and footer */
-.contact { text-align: center; }
-.contact p { color: var(--muted); }
+/* APSS */
+.project.org {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.gallery.art { display: flex; align-items: stretch; background: #0f2233; }
+.gallery.art svg { width: 100%; height: 100%; min-height: 260px; display: block; }
+.roles { display: grid; gap: 0.9rem; margin-bottom: 1.2rem; }
+.role {
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 0.9rem;
+}
+.role h4 { margin: 0 0 0.2rem; font-size: 1rem; }
+.role p { margin: 0; }
+.links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: auto; }
+
+/* Footer */
+footer a { color: var(--muted); }
 
 footer {
     text-align: center;
@@ -277,6 +291,8 @@ footer {
 @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding-top: 3rem !important; }
     .grid { grid-template-columns: 1fr; }
+    .project.org { grid-template-columns: 1fr; }
+    .gallery.art svg { min-height: 0; aspect-ratio: 16 / 10; height: auto; }
     .site-header nav { gap: 0.9rem; }
     .site-header nav a { font-size: 0.85rem; }
 }
@@ -290,16 +306,14 @@ footer {
     inset: 0;
     z-index: -1;
     width: 100%;
-    height: 100%;
+    pointer-events: none;
 }
-body { background: #f4f1e4; }
-.site-header { background: rgba(250, 247, 238, 0.82); }
+body { background: #cfe6ef; }
+.site-header { background: rgba(250, 248, 240, 0.94); }
 
 /* Frosted panels keep text readable over the scene */
 .panel {
-    background: rgba(255, 253, 247, 0.8);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(255, 253, 247, 0.93);
     border: 1px solid rgba(228, 225, 217, 0.9);
     border-radius: var(--radius);
     padding: 1.6rem 1.8rem;
@@ -307,7 +321,6 @@ body { background: #f4f1e4; }
 .section-head.panel { padding: 1rem 1.4rem; }
 .hero-text .lead + .lead { margin-top: 0.8rem; }
 .lead { margin: 0; }
-.interest { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(6px); }
+.interest { background: rgba(255, 255, 255, 0.94); }
 .project { background: rgba(255, 255, 255, 0.96); }
-footer { background: rgba(250, 247, 238, 0.85); }
-.contact .panel { display: inline-block; }
+footer { background: rgba(250, 248, 240, 0.94); }

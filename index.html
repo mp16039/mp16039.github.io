@@ -17,8 +17,8 @@
         <nav>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
+            <a href="#apss">APSS</a>
             <a href="#earlier">Earlier work</a>
-            <a href="#contact">Contact</a>
         </nav>
     </header>
 
@@ -67,6 +67,42 @@
             </div>
 
             <div class="grid">
+                <article class="project" data-tags="engineering science games">
+                    <div class="gallery">
+                        <img class="main" src="images/netzero-gameplay.jpg" alt="Project Net Zero town map with the council agenda beside it">
+                        <div class="thumbs">
+                            <img src="images/netzero-gameplay.jpg" alt="Town map and council agenda" class="selected">
+                            <img src="images/netzero-tutorial.jpg" alt="Tutorial on the practice island">
+                            <img src="images/netzero-analysis.jpg" alt="Final analysis with emissions by sector">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Engineering</span><span>Science</span><span>Games</span></div>
+                        <h3>Project Net Zero</h3>
+                        <p>Project Net Zero is a turn-based strategy game about decarbonising a New Zealand community. The player is the mayor of one of six fictional regions from 2026 to 2050 and has to cut emissions without causing blackouts, hurting the local economy or losing an election. I tested the balance with scripted bots across many random seeds, and a planned approach now scores about 70 to 94 while doing nothing scores 15 to 42.</p>
+                        <ul class="stack"><li>JavaScript</li><li>SVG</li><li>Node</li><li>Playwright</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/Project-Net-Zero" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="engineering science games">
+                    <div class="gallery">
+                        <img class="main" src="images/deepheat-first-person.jpg" alt="Deep Heat first person view of a geothermal power station">
+                        <div class="thumbs">
+                            <img src="images/deepheat-first-person.jpg" alt="First person view" class="selected">
+                            <img src="images/deepheat-underground.jpg" alt="Underground cut-away of reservoir temperature">
+                            <img src="images/deepheat-double-flash.jpg" alt="Inside the plant view of a double flash system">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Engineering</span><span>Science</span><span>Games</span></div>
+                        <h3>Deep Heat</h3>
+                        <p>Deep Heat is a geothermal engineering game for students. The player places sensors to find a hidden reservoir, drills wells step by step and builds a power station that sells electricity into a grid with hydro, wind, solar and gas. Behind it is a finite-volume reservoir model inspired by the University of Auckland's Waiwera simulator, along with IAPWS-IF97 steam tables and an hourly electricity market.</p>
+                        <ul class="stack"><li>JavaScript</li><li>Three.js</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/Deep-Heat" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
                 <article class="project" data-tags="science music">
                     <div class="gallery">
                         <img class="main" src="images/toneranker-chart.jpg" alt="Bar chart of each Grade 2 band's predicted chance of winning in 2027">
@@ -136,6 +172,62 @@
             </div>
         </section>
 
+        <section id="apss">
+            <div class="section-head panel">
+                <h2>APSS</h2>
+                <p class="muted">Auckland Programme for Space Systems, 2024 to 2026</p>
+            </div>
+            <article class="project org">
+                <div class="gallery art">
+                    <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a 1U CubeSat deploying a tether above the Earth">
+                        <defs>
+                            <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2233"/><stop offset="1" stop-color="#1d4a63"/></linearGradient>
+                            <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc3dc"/><stop offset="1" stop-color="#2e7fa3"/></linearGradient>
+                        </defs>
+                        <rect width="480" height="300" fill="url(#space)"/>
+                        <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="110" cy="70" r="1"/><circle cx="200" cy="22" r="1.4"/><circle cx="420" cy="40" r="1.1"/><circle cx="360" cy="90" r="1"/><circle cx="70" cy="140" r="1.1"/><circle cx="450" cy="150" r="1.3"/><circle cx="290" cy="60" r=".9"/></g>
+                        <ellipse cx="240" cy="560" rx="420" ry="330" fill="url(#earth)"/>
+                        <ellipse cx="240" cy="560" rx="420" ry="330" fill="none" stroke="#bfe7f2" stroke-width="4" opacity=".5"/>
+                        <path d="M150 252c30-14 60-12 82-2 18 8 40 6 52-4" fill="none" stroke="#8fcf8f" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+                        <line x1="250" y1="134" x2="318" y2="236" stroke="#f2c14e" stroke-width="2" stroke-dasharray="5 4"/>
+                        <rect x="312" y="232" width="12" height="9" rx="2" fill="#d9dde0"/>
+                        <g transform="translate(240 112)">
+                            <path d="M0 -38 34 -20 0 -2 -34 -20Z" fill="#eef1f3"/>
+                            <path d="M-34 -20 0 -2 0 36 -34 18Z" fill="#c9d1d6"/>
+                            <path d="M34 -20 0 -2 0 36 34 18Z" fill="#dde3e6"/>
+                            <path d="M-29 -12 -5 1 -5 28 -29 15Z" fill="#244a6e"/>
+                            <path d="M5 1 29 -12 29 15 5 28Z" fill="#2f5d86"/>
+                            <path d="M-17 -6v27M17 -6v27" stroke="#8fb3d1" stroke-width=".8"/>
+                            <path d="M-34 -20-62-34M34 -20 62-34M0 -38V-62" stroke="#e7e9ea" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="body">
+                    <div class="kicker"><span>Engineering</span><span>Science</span></div>
+                    <h3>APSS-2 (Kessler)</h3>
+                    <p>APSS is a student space programme at the University of Auckland. Its APSS-2 (Kessler) mission is a 1U CubeSat that will test an electrodynamic tether as a way to deorbit satellites at the end of their life.</p>
+                    <div class="roles">
+                        <div class="role">
+                            <h4>Thermal grid payload</h4>
+                            <p>I worked on the thermal grid payload and logged its temperature data with a microcontroller during thermal vacuum and thermal chamber tests. These results were used to check that the payload could handle the temperatures it will see in orbit.</p>
+                        </div>
+                        <div class="role">
+                            <h4>Systems integration</h4>
+                            <p>I worked on bringing the subsystems together for assembly, integration and testing. The satellite then completed its qualification campaign of vibration, shock and thermal vacuum tests to the launch provider and NASA environmental standards.</p>
+                        </div>
+                        <div class="role">
+                            <h4>Website</h4>
+                            <p>I worked on the public website for the mission. It explains what the satellite does and why it matters to people outside the team.</p>
+                        </div>
+                    </div>
+                    <div class="links">
+                        <a class="repo" href="https://github.com/APSS-KESSLER" target="_blank" rel="noopener">APSS on GitHub</a>
+                        <a class="repo" href="https://apss.space.auckland.ac.nz/" target="_blank" rel="noopener">APSS website</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
         <section id="earlier">
             <div class="section-head panel">
                 <h2>Earlier work</h2>
@@ -170,17 +262,10 @@
             </div>
         </section>
 
-        <section id="contact" class="contact">
-            <div class="panel">
-            <h2>Contact</h2>
-            <p>The best place to see what I am working on is my GitHub profile.</p>
-            <a class="button primary" href="https://github.com/mp16039" target="_blank" rel="noopener">github.com/mp16039</a>
-            </div>
-        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 </p>
+        <p>&copy; 2026 Michael &middot; <a href="https://github.com/mp16039" target="_blank" rel="noopener">github.com/mp16039</a></p>
     </footer>
 
     <div class="lightbox" hidden>
