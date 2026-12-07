@@ -242,8 +242,28 @@ h2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
-.gallery.art { display: flex; align-items: stretch; background: #0f2233; }
-.gallery.art svg { width: 100%; height: 100%; min-height: 260px; display: block; }
+.project.org .gallery { display: flex; flex-direction: column; align-self: start; border-radius: 0 0 var(--radius) 0; }
+@media (min-width: 861px) { .project.org .gallery { position: sticky; top: 72px; } }
+.project.org .gallery .main { object-position: center; }
+.project.org .thumbs { flex-wrap: wrap; }
+.caption {
+    margin: 0;
+    padding: 0.2rem 0.6rem 0.7rem;
+    font-size: 0.8rem;
+    color: #a9b6c2;
+}
+
+/* About, Why and Outcomes */
+.facets { display: grid; gap: 0.7rem; margin-bottom: 1.1rem; }
+.facet h4 {
+    margin: 0 0 0.15rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink, #1c2430);
+}
+.facet p { margin: 0; }
 .roles { display: grid; gap: 0.9rem; margin-bottom: 1.2rem; }
 .role {
     border-left: 3px solid var(--accent-soft);
@@ -292,7 +312,6 @@ footer {
     .hero { grid-template-columns: 1fr; padding-top: 3rem !important; }
     .grid { grid-template-columns: 1fr; }
     .project.org { grid-template-columns: 1fr; }
-    .gallery.art svg { min-height: 0; aspect-ratio: 16 / 10; height: auto; }
     .site-header nav { gap: 0.9rem; }
     .site-header nav a { font-size: 0.85rem; }
 }

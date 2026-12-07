@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael | Projects</title>
-    <meta name="description" content="Projects by Michael in engineering, science and music.">
+    <title>mp16039 | Projects</title>
+    <meta name="description" content="Projects by mp16039 in engineering, science and music.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
     <canvas id="bg" aria-hidden="true"></canvas>
     <header class="site-header">
-        <a class="brand" href="#top">mpey247</a>
+        <a class="brand" href="#top">mp16039</a>
         <nav>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
@@ -69,6 +69,29 @@
             <div class="grid">
                 <article class="project" data-tags="engineering science games">
                     <div class="gallery">
+                        <img class="main" src="images/stratos-flight.jpg" alt="A solar wing climbing out over the mission area">
+                        <div class="thumbs">
+                            <img src="images/stratos-flight.jpg" alt="A solar wing climbing out over the mission area" class="selected">
+                            <img src="images/stratos-hangar.jpg" alt="Hangar with the engineering check">
+                            <img src="images/stratos-airfield.jpg" alt="Airfield with a weather balloon going up">
+                            <img src="images/stratos-ground-station.jpg" alt="Ground control station">
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="kicker"><span>Engineering</span><span>Science</span><span>Games</span></div>
+                        <h3>Stratos HAPS Program</h3>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Stratos is a browser game about high altitude platform stations, which are solar wings, airships and balloons that fly at about 20 km for days or weeks at a time. The player builds a vehicle in the hangar, reads the weather at the airfield, launches it and flies it from a ground control station.</p></div>
+                            <div class="facet"><h4>Why</h4><p>Most people picture satellites when they think about watching or connecting the Earth from above. A HAPS can stay over one region for weeks, fly from a runway and be landed and flown again. The game takes its lead from Kerbal Space Program, which teaches real physics by letting players build things and watch them fail.</p></div>
+                            <div class="facet"><h4>Outcomes</h4><p>The game models the standard atmosphere, lift and drag, sunlight by latitude and season, wing bending in gusts and the winds aloft. Players work out the main trade-offs by trial and error, such as carrying enough battery through the night or keeping long thin wings intact in the gusty air near the ground. Eight missions cover themes from island connectivity to wildfire watch and flood response.</p></div>
+                        </div>
+                        <ul class="stack"><li>JavaScript</li><li>Three.js</li></ul>
+                        <a class="repo" href="https://github.com/mp16039/Stratos-HAPS-Program" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-tags="engineering science games">
+                    <div class="gallery">
                         <img class="main" src="images/netzero-gameplay.jpg" alt="Project Net Zero town map with the council agenda beside it">
                         <div class="thumbs">
                             <img src="images/netzero-gameplay.jpg" alt="Town map and council agenda" class="selected">
@@ -79,7 +102,11 @@
                     <div class="body">
                         <div class="kicker"><span>Engineering</span><span>Science</span><span>Games</span></div>
                         <h3>Project Net Zero</h3>
-                        <p>Project Net Zero is a turn-based strategy game about decarbonising a New Zealand community. The player is the mayor of one of six fictional regions from 2026 to 2050 and has to cut emissions without causing blackouts, hurting the local economy or losing an election. I tested the balance with scripted bots across many random seeds, and a planned approach now scores about 70 to 94 while doing nothing scores 15 to 42.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Project Net Zero is a turn-based strategy game about decarbonising a New Zealand community. The player is the mayor of one of six fictional regions from 2026 to 2050 and approves up to three projects or policies each year.</p></div>
+                            <div class="facet"><h4>Why</h4><p>Public discussion of the energy transition often treats it as a simple choice between fossil fuels and renewables. In practice a council has to keep the existing system running while new capacity is researched, funded, built and connected, and this game is my attempt to model that balance.</p></div>
+                            <div class="facet"><h4>Outcomes</h4><p>A version of the town where nothing is done runs alongside the player's town, so each decision can be compared against it. I tested the balance with scripted bots across many random seeds. An early version could be won with only wind and batteries, so the model now limits wind sites and gives less firm value to each extra battery. A planned approach now scores about 70 to 94, while doing nothing scores 15 to 42.</p></div>
+                        </div>
                         <ul class="stack"><li>JavaScript</li><li>SVG</li><li>Node</li><li>Playwright</li></ul>
                         <a class="repo" href="https://github.com/mp16039/Project-Net-Zero" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -97,7 +124,10 @@
                     <div class="body">
                         <div class="kicker"><span>Engineering</span><span>Science</span><span>Games</span></div>
                         <h3>Deep Heat</h3>
-                        <p>Deep Heat is a geothermal engineering game for students. The player places sensors to find a hidden reservoir, drills wells step by step and builds a power station that sells electricity into a grid with hydro, wind, solar and gas. Behind it is a finite-volume reservoir model inspired by the University of Auckland's Waiwera simulator, along with IAPWS-IF97 steam tables and an hourly electricity market.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Deep Heat is a geothermal engineering game where students play an engineer on site. They place sensors to find a hidden reservoir, drill wells step by step and build a power station that sells electricity into a grid with hydro, wind, solar and gas.</p></div>
+                            <div class="facet"><h4>Outcomes</h4><p>Twelve missions lead from the first hot spring to a sustainable 50 MW station, and each one has a worked example with a note on how it is done at real fields such as Wairakei and Kawerau. Behind the game is a finite-volume reservoir model inspired by the University of Auckland's Waiwera simulator, along with steam tables and an hourly electricity market.</p></div>
+                        </div>
                         <ul class="stack"><li>JavaScript</li><li>Three.js</li></ul>
                         <a class="repo" href="https://github.com/mp16039/Deep-Heat" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -110,7 +140,10 @@
                     <div class="body">
                         <div class="kicker"><span>Science</span><span>Music</span></div>
                         <h3>ToneRanker</h3>
-                        <p>ToneRanker predicts the finishing order of every grade at the 2027 New Zealand Pipe Band Championships from 74 judged events across 10 contests. Each band gets a chance of winning and a likely range of places, and the audio model ranked 47 Grade 1 World Championship performances with correlations of 0.71 to 0.81 against the judges.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>ToneRanker predicts the finishing order of every grade at the 2027 New Zealand Pipe Band Championships. Each band is given a chance of winning, a chance of a top three place and a likely range of places.</p></div>
+                            <div class="facet"><h4>Outcomes</h4><p>The ratings come from a Plackett-Luce model fitted to 74 judged events, and the 2027 contest is simulated 40,000 times. When the model was tested on the 2026 Championships, the actual place fell inside the predicted 80% range for 85% of bands. The audio model ranked 47 Grade 1 World Championship performances with correlations of 0.71 to 0.81 against the judges.</p></div>
+                        </div>
                         <ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li></ul>
                         <a class="repo" href="https://github.com/mp16039/ToneRanker" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -128,7 +161,9 @@
                     <div class="body">
                         <div class="kicker"><span>Music</span><span>Engineering</span></div>
                         <h3>Bagpipe Player</h3>
-                        <p>Bagpipe Player is a browser extension and JavaScript library that shows Bagpipe Music Writer files as sheet music and plays them back. Pipers can open a .bww or .bmw tune straight in the browser and hear it on six types of pipes, with each note highlighted as it plays.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Bagpipe Player is a browser extension and JavaScript library that shows Bagpipe Music Writer files (.bww and .bmw) as sheet music and plays them back with a chanter and drones for six types of pipes. Each note is highlighted as it plays, and the tempo, pitch, gracenote length and drones can all be changed.</p></div>
+                        </div>
                         <ul class="stack"><li>JavaScript</li><li>Browser extension</li></ul>
                         <a class="repo" href="https://github.com/mp16039/Bagpipe-Player-Extension" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -146,7 +181,9 @@
                     <div class="body">
                         <div class="kicker"><span>Engineering</span><span>Games</span></div>
                         <h3>Power Grid Master</h3>
-                        <p>Power Grid Master is a real-time strategy game about running a regional electricity grid. The player builds power plants and transmission lines to keep towns supplied through rising demand and severe weather. The whole game is one HTML file with no dependencies, and every building and vehicle is drawn on an HTML5 canvas.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Power Grid Master is a real-time strategy game about running a regional electricity grid. The player builds power plants, lays transmission lines and sends utility vehicles out to keep a ring of settlements powered and growing, and in competitive mode takes control of towns from two rival power companies. The whole game is one HTML file with no dependencies.</p></div>
+                        </div>
                         <ul class="stack"><li>JavaScript</li><li>HTML5 Canvas</li></ul>
                         <a class="repo" href="https://github.com/mp16039/power_grid_master" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -164,7 +201,9 @@
                     <div class="body">
                         <div class="kicker"><span>Board games</span></div>
                         <h3>Delve &amp; Deck</h3>
-                        <p>Delve &amp; Deck is a dungeon deckbuilder where players build a deck, explore a 5×5 dungeon one room at a time and defeat a boss on each of three floors. It plays like a tabletop deckbuilder, and up to four people can take turns on one screen. The whole game runs from a single HTML file.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Delve &amp; Deck is a dungeon deckbuilder where players build a deck, explore a 5×5 dungeon one room at a time and defeat a boss on each of three floors. Up to four people can take turns on one screen, and all 28 cards are drawn in the game with SVG so it runs from a single HTML file.</p></div>
+                        </div>
                         <ul class="stack"><li>JavaScript</li><li>Tailwind CSS</li><li>Tone.js</li></ul>
                         <a class="repo" href="https://github.com/mp16039/delve_deck_dungeon_deckbuilder" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -175,49 +214,39 @@
         <section id="apss">
             <div class="section-head panel">
                 <h2>APSS</h2>
-                <p class="muted">Auckland Programme for Space Systems, 2024 to 2026</p>
+                <p class="muted">Auckland Programme for Space Systems</p>
             </div>
             <article class="project org">
-                <div class="gallery art">
-                    <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a 1U CubeSat deploying a tether above the Earth">
-                        <defs>
-                            <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2233"/><stop offset="1" stop-color="#1d4a63"/></linearGradient>
-                            <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc3dc"/><stop offset="1" stop-color="#2e7fa3"/></linearGradient>
-                        </defs>
-                        <rect width="480" height="300" fill="url(#space)"/>
-                        <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="110" cy="70" r="1"/><circle cx="200" cy="22" r="1.4"/><circle cx="420" cy="40" r="1.1"/><circle cx="360" cy="90" r="1"/><circle cx="70" cy="140" r="1.1"/><circle cx="450" cy="150" r="1.3"/><circle cx="290" cy="60" r=".9"/></g>
-                        <ellipse cx="240" cy="560" rx="420" ry="330" fill="url(#earth)"/>
-                        <ellipse cx="240" cy="560" rx="420" ry="330" fill="none" stroke="#bfe7f2" stroke-width="4" opacity=".5"/>
-                        <path d="M150 252c30-14 60-12 82-2 18 8 40 6 52-4" fill="none" stroke="#8fcf8f" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-                        <line x1="250" y1="134" x2="318" y2="236" stroke="#f2c14e" stroke-width="2" stroke-dasharray="5 4"/>
-                        <rect x="312" y="232" width="12" height="9" rx="2" fill="#d9dde0"/>
-                        <g transform="translate(240 112)">
-                            <path d="M0 -38 34 -20 0 -2 -34 -20Z" fill="#eef1f3"/>
-                            <path d="M-34 -20 0 -2 0 36 -34 18Z" fill="#c9d1d6"/>
-                            <path d="M34 -20 0 -2 0 36 34 18Z" fill="#dde3e6"/>
-                            <path d="M-29 -12 -5 1 -5 28 -29 15Z" fill="#244a6e"/>
-                            <path d="M5 1 29 -12 29 15 5 28Z" fill="#2f5d86"/>
-                            <path d="M-17 -6v27M17 -6v27" stroke="#8fb3d1" stroke-width=".8"/>
-                            <path d="M-34 -20-62-34M34 -20 62-34M0 -38V-62" stroke="#e7e9ea" stroke-width="1.6" stroke-linecap="round"/>
-                        </g>
-                    </svg>
+                <div class="gallery">
+                    <img class="main" src="images/apss2-cad.jpg" alt="360 degree CAD view of the APSS-2 CubeSat">
+                    <div class="thumbs">
+                        <img src="images/apss2-cad.jpg" alt="360 degree CAD view of the APSS-2 CubeSat" class="selected">
+                        <img src="images/apss2-about.jpg" alt="APSS-2 Kessler mission overview">
+                        <img src="images/apss2-orbit.jpg" alt="Orbit tracker showing the satellite position">
+                        <img src="images/apss3-about.jpg" alt="APSS-3 Koios mission overview">
+                        <img src="images/apss3-cad.jpg" alt="360 degree CAD view of the APSS-3 CubeSat">
+                    </div>
+                    <p class="caption">Preliminary screenshots of the upcoming APSS website</p>
                 </div>
                 <div class="body">
                     <div class="kicker"><span>Engineering</span><span>Science</span></div>
-                    <h3>APSS-2 (Kessler)</h3>
-                    <p>APSS is a student space programme at the University of Auckland. Its APSS-2 (Kessler) mission is a 1U CubeSat that will test an electrodynamic tether as a way to deorbit satellites at the end of their life.</p>
+                    <h3>APSS-2 (Kessler) and APSS-3 (Koios)</h3>
+                    <div class="facets">
+                        <div class="facet"><h4>About</h4><p>APSS is a student space programme that builds 1U CubeSats. APSS-2 (Kessler) will test a compact electrodynamic tether that pulls a satellite out of orbit without using fuel. APSS-3 (Koios) will carry a camera, a thermal grid and a radiation detector to collect data from orbit.</p></div>
+                        <div class="facet"><h4>Why</h4><p>Dead satellites can stay in orbit for decades and add to the risk of collisions, so small and cheap deorbit devices such as APSS-2 could help keep orbits usable. APSS-3 gives high school students real measurements from space to analyse in place of textbook examples.</p></div>
+                    </div>
                     <div class="roles">
                         <div class="role">
                             <h4>Thermal grid payload</h4>
-                            <p>I worked on the thermal grid payload and logged its temperature data with a microcontroller during thermal vacuum and thermal chamber tests. These results were used to check that the payload could handle the temperatures it will see in orbit.</p>
+                            <p>I worked on the thermal grid payload and logged temperature data with a microcontroller during thermal vacuum and thermal chamber tests. These logs showed how the hardware behaved under the conditions it was tested for.</p>
                         </div>
                         <div class="role">
                             <h4>Systems integration</h4>
-                            <p>I worked on bringing the subsystems together for assembly, integration and testing. The satellite then completed its qualification campaign of vibration, shock and thermal vacuum tests to the launch provider and NASA environmental standards.</p>
+                            <p>I worked on assembly, integration and testing, including placing accelerometers on the satellite for vibration and shock tests. The qualification campaign of vibration, shock and thermal vacuum tests followed the launch provider and NASA environmental standards.</p>
                         </div>
                         <div class="role">
                             <h4>Website</h4>
-                            <p>I worked on the public website for the mission. It explains what the satellite does and why it matters to people outside the team.</p>
+                            <p>I am building the upcoming public website for the missions, with a 360 degree CAD viewer, live orbit tracking and an overview of each satellite. It explains what the satellites do and why they matter to people outside the team.</p>
                         </div>
                     </div>
                     <div class="links">
@@ -239,9 +268,11 @@
                         <img class="main" src="images/feeder-week.jpg" alt="Chicken feeder app showing the week view">
                     </div>
                     <div class="body">
-                        <div class="kicker"><span>2022</span><span>Engineering</span></div>
+                        <div class="kicker"><span>Engineering</span></div>
                         <h3>Chicken Feeder</h3>
-                        <p>For my Year 13 project I made a web app that sets when a chicken feeder dispenses food and water. Feeding times are set for each day of the week and kept in a SQLite database on a Flask server, so the feeder can run on a schedule.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>Chicken Feeder is my Year 13 Computer Science project, a web app that sets when a chicken feeder dispenses food. Feeding times are set for each day of the week and kept in a SQLite database on a Flask server.</p></div>
+                        </div>
                         <ul class="stack"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
                         <a class="repo" href="https://github.com/mp16039/13CSC-project-2022" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -252,9 +283,11 @@
                         <img class="main" src="images/todo-home.jpg" alt="ToDo Turtle sign up page">
                     </div>
                     <div class="body">
-                        <div class="kicker"><span>2021</span></div>
+                        <div class="kicker"><span>Engineering</span></div>
                         <h3>ToDo Turtle</h3>
-                        <p>For my Year 12 project I made a to-do list website where each person has their own account. It has sign up, sign in and account recovery by email, with a Python server and a SQLite database behind it.</p>
+                        <div class="facets">
+                            <div class="facet"><h4>About</h4><p>ToDo Turtle is my Year 12 Computer Science project, a to-do list website where each person has their own account. It has sign up, sign in and account recovery by email, with a Python server and a SQLite database behind it.</p></div>
+                        </div>
                         <ul class="stack"><li>Python</li><li>Bottle</li><li>SQLite</li></ul>
                         <a class="repo" href="https://github.com/mp16039/12CSC_ToDo" target="_blank" rel="noopener">View on GitHub</a>
                     </div>
@@ -265,7 +298,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Michael &middot; <a href="https://github.com/mp16039" target="_blank" rel="noopener">github.com/mp16039</a></p>
+        <p>mp16039 &middot; <a href="https://github.com/mp16039" target="_blank" rel="noopener">github.com/mp16039</a></p>
     </footer>
 
     <div class="lightbox" hidden>
@@ -273,7 +306,7 @@
         <img alt="">
     </div>
 
-    <script src="bg.js"></script>
-    <script src="script.js"></script>
+    <script src="bg.js?v=3"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
