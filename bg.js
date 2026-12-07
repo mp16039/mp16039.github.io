@@ -700,6 +700,58 @@
     }
 
     // ---------- high altitude platform stations ----------
+    // Aircraft are drawn as a plan view tilted towards the viewer. x runs along the
+    // direction of flight and sp along the wingspan, which recedes up and to the right.
+    function wp(x, sp) { return { x: x - sp * 0.3, y: sp * 0.26 }; }
+
+    function wingPanel(sp0, sp1, back, front, small) {
+        const a = wp(front, sp0), b = wp(front, sp1), c = wp(back, sp1), d = wp(back, sp0);
+        ctx.fillStyle = small ? '#e6eae8' : '#2f5d86';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#eef2f4';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        if (small) return;
+        // Ribs between the solar cells and a white leading edge
+        ctx.strokeStyle = 'rgba(205, 228, 244, 0.7)';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        for (let sp = Math.ceil(sp0 / 9) * 9; sp < sp1; sp += 9) {
+            const f = wp(front, sp), r = wp(back, sp);
+            ctx.moveTo(f.x, f.y); ctx.lineTo(r.x, r.y);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#f7f9f8';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    function fuselage(x0, x1, r) {
+        ctx.fillStyle = '#f3f5f4';
+        ctx.beginPath();
+        ctx.moveTo(x0, -r * 0.4);
+        ctx.lineTo(x1 - 6, -r);
+        ctx.quadraticCurveTo(x1 + 1, -r, x1 + 1, 0);
+        ctx.quadraticCurveTo(x1 + 1, r, x1 - 6, r);
+        ctx.lineTo(x0, r * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(60, 75, 85, 0.12)';
+        ctx.fillRect(x0, 0, x1 - x0 - 4, r * 0.6);
+    }
+
+    function prop(x, sp, t, len) {
+        const p = wp(x, sp);
+        ctx.fillStyle = '#dfe3e2';
+        ctx.beginPath(); ctx.ellipse(p.x + 1.5, p.y, 2.2, 1.1, 0, 0, TAU); ctx.fill();
+        const k = Math.abs(Math.sin(t * 0.045));
+        ctx.fillStyle = 'rgba(120, 130, 135, 0.55)';
+        ctx.beginPath(); ctx.ellipse(p.x + 3.6, p.y, 0.8, len * (0.35 + 0.65 * k), 0, 0, TAU); ctx.fill();
+    }
+
     function pulse(cx, cy, t, ph, size) {
         for (let k = 0; k < 2; k++) {
             const p = ((t * 0.00025 + ph + k * 0.5) % 1);
@@ -750,44 +802,39 @@
             ctx.stroke();
             ctx.strokeStyle = '#b8bfc2';
             ctx.beginPath(); ctx.moveTo(0, 17); ctx.lineTo(0, 40); ctx.stroke();
+            ctx.fillStyle = '#e6e9e8';
+            rrect(ctx, -5, 40, 10, 9, 2);
             ctx.fillStyle = '#2f5d86';
-            ctx.fillRect(-11, 40, 22, 4);
-            ctx.fillStyle = '#d6dbdc';
-            ctx.fillRect(-4, 44, 8, 6);
+            ctx.beginPath(); ctx.moveTo(-5, 43); ctx.lineTo(-17, 39); ctx.lineTo(-17, 44); ctx.lineTo(-5, 47); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(5, 43); ctx.lineTo(17, 39); ctx.lineTo(17, 44); ctx.lineTo(5, 47); ctx.fill();
             ctx.strokeStyle = '#9aa3a6';
             ctx.beginPath(); ctx.moveTo(0, 50); ctx.lineTo(0, 56); ctx.stroke();
         } else if (h.type === 'hale') {
-            // Heavier than air: long-wing solar aircraft
-            pulse(0, 10 * s, t, h.ph, 34 * s);
-            ctx.scale(s * 1.3 * (h.v < 0 ? -1 : 1), s * 1.3);
-            ctx.fillStyle = '#e8ebe9';
-            rrect(ctx, -6, -2, 40, 3, 1.5);
-            ctx.fillStyle = '#2f5d86';
-            ctx.beginPath();
-            ctx.moveTo(-58, 1); ctx.lineTo(62, 1); ctx.lineTo(59, -5); ctx.lineTo(-55, -5);
-            ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#f0f2f1';
-            ctx.fillRect(-58, 0, 120, 1.2);
-            ctx.fillStyle = '#e8ebe9';
-            ctx.beginPath(); ctx.moveTo(-8, -1); ctx.lineTo(-16, -9); ctx.lineTo(-12, -1); ctx.fill();
-            ctx.fillStyle = '#9aa3a6';
-            const pr = 3 * Math.abs(Math.sin(t * 0.04)) + 0.8;
-            ctx.beginPath(); ctx.ellipse(36, -0.5, 0.9, pr, 0, 0, TAU); ctx.fill();
+            // Heavier than air: long-wing solar aircraft, seen from slightly above
+            pulse(0, 12 * s, t, h.ph, 34 * s);
+            ctx.scale(s * 1.25 * (h.v < 0 ? -1 : 1), s * 1.25);
+            wingPanel(-66, 0, -4, 4);
+            fuselage(-36, 24, 1.8);
+            wingPanel(-14, 14, -36, -30, true);
+            ctx.fillStyle = '#f3f5f4';
+            ctx.beginPath(); ctx.moveTo(-36, 0); ctx.lineTo(-37, -10); ctx.lineTo(-32, -10); ctx.lineTo(-29, 0); ctx.fill();
+            wingPanel(0, 66, -4, 4);
+            prop(4, -22, t, 5);
+            prop(4, 22, t + 7, 5);
         } else {
-            // Heavier than air: solar flying wing with many propellers
-            pulse(0, 10 * s, t, h.ph, 36 * s);
-            ctx.scale(s, s);
-            ctx.fillStyle = '#2f5d86';
-            rrect(ctx, -78, -3, 156, 5, 2.5);
-            ctx.fillStyle = 'rgba(190, 225, 245, 0.5)';
-            for (let i = -72; i < 76; i += 12) ctx.fillRect(i, -2.5, 0.6, 4);
-            ctx.fillStyle = '#e6e9e8';
-            for (let i = -60; i <= 60; i += 40) rrect(ctx, i - 2, 2, 4, 9, 2);
-            ctx.fillStyle = '#9aa3a6';
-            for (let i = -70; i <= 70; i += 20) {
-                const pr = 3 * Math.abs(Math.sin(t * 0.05 + i)) + 0.8;
-                ctx.beginPath(); ctx.ellipse(i, -4, pr, 0.9, 0, 0, TAU); ctx.fill();
+            // Heavier than air: solar flying wing with a row of propellers and hanging pods
+            pulse(0, 14 * s, t, h.ph, 36 * s);
+            ctx.scale(s * 1.1, s * 1.1);
+            wingPanel(-90, 90, -6, 6);
+            ctx.fillStyle = '#eef1f0';
+            ctx.strokeStyle = '#c9cfcd';
+            ctx.lineWidth = 0.6;
+            for (let sp = -72; sp <= 72; sp += 36) {
+                const p = wp(0, sp);
+                ctx.fillRect(p.x - 0.6, p.y, 1.2, 9);
+                ctx.beginPath(); ctx.ellipse(p.x, p.y + 12, 4.5, 2.6, 0, 0, TAU); ctx.fill(); ctx.stroke();
             }
+            for (let sp = -81; sp <= 81; sp += 18) prop(6, sp, t + sp, 4);
         }
         ctx.restore();
     }
